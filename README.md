@@ -432,6 +432,8 @@ Key files: `shared/crypto.ts` (vault format), `server/app.ts` (API + security he
 
 ## Limitations and possible next steps
 
+> Planning a free hosted deployment? See [docs/cloudflare-workers-migration.md](docs/cloudflare-workers-migration.md) for the Workers + D1 migration plan.
+
 BAR v1 deliberately does only one thing well. Known limits and natural next steps:
 
 - No file/attachment sharing (text up to 16 KiB only).
