@@ -1,0 +1,22 @@
+services:
+  bar:
+    build: .
+    image: bar:local
+    restart: unless-stopped
+    ports:
+      # Bound to localhost so a reverse proxy on the same host can terminate
+      # TLS. Change to "8787:8787" only if you intend to expose BAR directly.
+      - "127.0.0.1:8787:8787"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      BAR_DB_PATH: /app/data/bar.sqlite
+      BAR_SCOPE_PEPPER: ${BAR_SCOPE_PEPPER:-}
+      BAR_TRUST_PROXY: ${BAR_TRUST_PROXY:-0}
+      BAR_HSTS: ${BAR_HSTS:-0}
+      BAR_RATE_LIMIT: ${BAR_RATE_LIMIT:-1}
+    volumes:
+      - bar-data:/app/data
+
+volumes:
+  bar-data:

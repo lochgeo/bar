@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# BAR runtime data and local browser-test output
+/data/
+*.sqlite
+*.sqlite-*
+scope-pepper.key
+.playwright-mcp/
