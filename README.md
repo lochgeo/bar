@@ -1,5 +1,7 @@
 # BAR — burn after reading
 
+[![CI](https://github.com/lochgeo/bar/actions/workflows/ci.yml/badge.svg)](https://github.com/lochgeo/bar/actions/workflows/ci.yml)
+
 BAR is a small, self-hostable secret-sharing app for teams. Paste an API key, password, or private note; BAR encrypts it **in the browser**, gives you a link that **opens once**, and then deletes it.
 
 | Create | After the single reveal |
@@ -404,6 +406,8 @@ The Vitest suite covers:
 - **Helpers and static serving (`tests/unit.test.ts`, `tests/static.test.ts`):** recipient parsing/limits, formatting helpers, SPA fallback, asset caching, 404s, path traversal rejection, and method handling.
 
 Browser flows were exercised against the production build with Playwright: create with passphrase + recipient IDs, wrong user ID, wrong passphrase (link survives and reload still works), correct reveal, copy link, copy secret, hide, reload, hash paste, burned link returns "gone", mobile layouts, and the "How it works" dialog.
+
+GitHub Actions runs the typecheck, test suite, and production build on every push to `main` and every pull request using the standard free `ubuntu-latest` runner. No artifacts, paid runners, or deployment credentials are used.
 
 ---
 
